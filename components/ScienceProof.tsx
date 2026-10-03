@@ -1,78 +1,36 @@
 import { copy } from "@/lib/copy";
 
-type LabVisual =
-  | { kind: "svg"; src: string; width: number }
-  | { kind: "lockup"; icon: string; label: string };
+/** Intrinsic size plus display height, so emblems and wordmarks read at similar weight. */
+type LabVisual = { src: string; width: number; height: number; displayHeight: number };
 
-/**
- * Notion logo wall:
- * - monochrome SVG/wordmark logos ~24px tall
- * - item height ~36px with soft padding
- * - optional featured pill + blue dot
- */
 const visuals: Record<string, LabVisual> = {
-  stanford: { kind: "svg", src: "/science-logos/stanford.svg", width: 112 },
-  mit: { kind: "svg", src: "/science-logos/mit.svg", width: 72 },
-  yale: { kind: "svg", src: "/science-logos/yale.svg", width: 70 },
-  harvard: { kind: "svg", src: "/science-logos/harvard.svg", width: 104 },
-  oxford: { kind: "svg", src: "/science-logos/oxford.svg", width: 100 },
-  booth: { kind: "lockup", icon: "/science-logos/booth.png", label: "Chicago Booth" },
-  lse: { kind: "lockup", icon: "/science-logos/lse.png", label: "LSE" },
-  ucl: { kind: "lockup", icon: "/science-logos/ucl.png", label: "UCL" },
+  "university-of-leeds": { src: "/science-logos/university-of-leeds.svg", width: 1923, height: 261, displayHeight: 18 },
+  who: { src: "/science-logos/who.svg", width: 588, height: 180, displayHeight: 28 },
+  unicef: { src: "/science-logos/unicef.svg", width: 131, height: 32, displayHeight: 24 },
+  "j-pal": { src: "/science-logos/j-pal.svg", width: 230, height: 69, displayHeight: 28 },
+  "uc-berkeley": { src: "/science-logos/uc-berkeley.svg", width: 215, height: 68, displayHeight: 28 },
+  oecd: { src: "/science-logos/oecd.png", width: 372, height: 90, displayHeight: 24 },
+  unep: { src: "/science-logos/unep.svg", width: 4819, height: 5663, displayHeight: 34 },
+  "world-bank": { src: "/science-logos/world-bank.svg", width: 312, height: 63, displayHeight: 24 },
+  "ellen-macarthur": { src: "/science-logos/ellen-macarthur.svg", width: 200, height: 42, displayHeight: 26 },
 };
 
-function LogoMark({
-  mark,
-  name,
-  featured = false,
-}: {
-  mark: string;
-  name: string;
-  featured?: boolean;
-}) {
+function LogoMark({ mark, name }: { mark: string; name: string }) {
   const visual = visuals[mark];
   if (!visual) return null;
 
-  const content =
-    visual.kind === "svg" ? (
-      // eslint-disable-next-line @next/next/no-img-element
+  return (
+    <span className="inline-flex h-11 items-center px-3">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={visual.src}
         alt={name}
         width={visual.width}
-        height={24}
-        className="h-6 w-auto object-contain object-left brightness-0"
+        height={visual.height}
+        style={{ height: visual.displayHeight, width: "auto" }}
+        className="object-contain brightness-0 opacity-80"
         draggable={false}
       />
-    ) : (
-      <span className="inline-flex items-center gap-2">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={visual.icon}
-          alt=""
-          width={22}
-          height={22}
-          className="h-[22px] w-[22px] rounded-[3px] object-contain"
-          draggable={false}
-        />
-        <span className="text-[14px] font-semibold tracking-[-0.01em] text-ink">
-          {visual.label}
-        </span>
-      </span>
-    );
-
-  if (featured) {
-    return (
-      <span className="inline-flex h-9 items-center gap-2 rounded-full bg-[#efefed] px-3">
-        {content}
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-cta" aria-hidden="true" />
-      </span>
-    );
-  }
-
-  return (
-    <span className="inline-flex h-9 items-center px-2" aria-label={name}>
-      {content}
     </span>
   );
 }
@@ -99,13 +57,13 @@ export function ScienceProof() {
       <div className="science-logo-marquee relative mt-3.5 overflow-hidden sm:mt-4">
         <ul className="science-logo-marquee-track flex w-max items-center py-0.5">
           {loop.map((lab, index) => (
-            <li key={`${lab.name}-${index}`} className="flex shrink-0 items-center">
+            <li
+              key={`${lab.mark}-${index}`}
+              className="flex shrink-0 items-center"
+              aria-hidden={index >= labs.length ? true : undefined}
+            >
               {index > 0 ? <Dot /> : null}
-              <LogoMark
-                mark={lab.mark}
-                name={lab.name}
-                featured={"featured" in lab ? Boolean(lab.featured) : false}
-              />
+              <LogoMark mark={lab.mark} name={lab.name} />
             </li>
           ))}
         </ul>

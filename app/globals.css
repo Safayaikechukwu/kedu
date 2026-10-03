@@ -207,7 +207,7 @@ section,
 }
 
 .science-logo-marquee-track {
-  animation: science-logo-marquee 40s linear infinite;
+  animation: science-logo-marquee 60s linear infinite;
 }
 
 @keyframes science-logo-marquee {

@@ -7,14 +7,14 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "The science behind Udara",
   description:
-    "Research that shaped Udara: ADHD financial decision-making, precommitment devices, body doubling, and why systems beat willpower for WhatsApp savings in Nigeria.",
+    "The research behind Udara: Nigeria's plastic pollution and drinking water gaps, and field evidence that free products and bottle collection systems work. Sources from the University of Leeds, WHO/UNICEF, J-PAL, OECD, UNEP, the World Bank and the Ellen MacArthur Foundation.",
   alternates: {
     canonical: "/science",
   },
   openGraph: {
     title: "The science behind Udara",
     description:
-      "Real papers on ADHD money habits, precommitment, and body doubling, and how Udara maps them into a WhatsApp hard lock.",
+      "Published research on plastic waste, safe drinking water in Nigeria, free distribution and bottle collection, and how Udara builds on it.",
     url: "/science",
   },
 };
@@ -25,16 +25,22 @@ const scienceJsonLd = {
   name: "The science behind Udara",
   url: `${siteConfig.url}/science`,
   description:
-    "Research that shaped how Udara locks funds and builds accountability on WhatsApp.",
+    "Published research on plastic pollution, drinking water access, free distribution and bottle collection that informs the Udara model.",
   isPartOf: {
     "@type": "WebSite",
     name: siteConfig.name,
     url: siteConfig.url,
   },
-  about: {
-    "@type": "Thing",
-    name: "ADHD financial decision-making and precommitment savings systems",
-  },
+  about: [
+    { "@type": "Thing", name: "Plastic pollution in Nigeria" },
+    { "@type": "Thing", name: "Access to safe drinking water" },
+    { "@type": "Thing", name: "Free distribution and product uptake" },
+    { "@type": "Thing", name: "Bottle collection and recycling" },
+  ],
+  citation: copy.scienceBehind.pillars.flatMap((pillar) => [
+    pillar.href,
+    pillar.secondaryHref,
+  ]),
 };
 
 function ResearchLink({

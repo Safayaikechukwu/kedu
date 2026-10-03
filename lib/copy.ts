@@ -48,18 +48,19 @@ export const copy = {
     { icon: "target", text: "Made for salary leaks and SAPA" },
   ],
 
-  /** Notion-style logo wall under the hero CTA */
+  /** Organisations whose published research the model rests on (see /science). */
   scienceProof: {
     line: "Backed by science",
     labs: [
-      { name: "Stanford", mark: "stanford" },
-      { name: "MIT", mark: "mit" },
-      { name: "Chicago Booth", mark: "booth" },
-      { name: "LSE", mark: "lse" },
-      { name: "Yale", mark: "yale" },
-      { name: "Harvard", mark: "harvard" },
-      { name: "UCL", mark: "ucl" },
-      { name: "Oxford", mark: "oxford" },
+      { name: "University of Leeds", mark: "university-of-leeds" },
+      { name: "World Health Organization", mark: "who" },
+      { name: "UNICEF", mark: "unicef" },
+      { name: "J-PAL", mark: "j-pal" },
+      { name: "UC Berkeley", mark: "uc-berkeley" },
+      { name: "OECD", mark: "oecd" },
+      { name: "UNEP", mark: "unep" },
+      { name: "The World Bank", mark: "world-bank" },
+      { name: "Ellen MacArthur Foundation", mark: "ellen-macarthur" },
     ],
   },
 
@@ -78,59 +79,70 @@ export const copy = {
   /** Research-backed pillars - real authors, real papers */
   scienceBehind: {
     eyebrow: "The science behind Udara",
-    headline: "ADHD brains don’t fail at money. They fail at remembering to protect it.",
+    headline: "The problems are measured. The fixes are tested.",
     support:
-      "Udara is built around what research already shows: impulse, delay aversion, and weak follow-through beat willpower, so the system has to sit where your habits already live.",
+      "Udara joins two problems researchers have already sized up, plastic waste and unsafe drinking water, and answers them with approaches that field studies show work: make the good thing free, and catch the bottle where it is used.",
     pillars: [
       {
         label: "01",
-        title: "Impulse isn’t a character flaw",
-        body: "Adults with ADHD are more likely to buy on impulse, struggle to save, and make weaker “future-facing” money decisions, even when they care about money. That’s what standardized financial decision-making studies keep finding.",
+        title: "Nigeria has one of the world’s biggest plastic problems",
+        body: "The first global inventory of plastic pollution, published in Nature by researchers at the University of Leeds, puts Nigeria second in the world at about 3.5 million tonnes a year, behind only India, and names Lagos as a hotspot. The World Bank expects waste in Sub-Saharan Africa to nearly triple by 2050, in a region that collects less than half of it today.",
         udara:
-          "Udara surfaces spends in plain language on WhatsApp, so “I thought I had money” stops hiding in your balance.",
-        linkLabel: "Bangma et al., Neuropsychology",
-        href: "https://doi.org/10.1037/neu0000571",
-        secondaryLinkLabel: "PLOS ONE community sample",
-        secondaryHref:
-          "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0239343",
+          "Udara recovers the bottles it hands out, so they go back into the recycling chain instead of the gutter.",
+        linkLabel: "Cottom, Cook & Velis, Nature (2024)",
+        href: "https://doi.org/10.1038/s41586-024-07758-6",
+        secondaryLinkLabel: "World Bank, What a Waste 2.0",
+        secondaryHref: "https://www.worldbank.org/en/publication/what-a-waste",
       },
       {
         label: "02",
-        title: "Future-you needs a lock",
-        body: "Present bias makes “just this once” feel cheaper than tomorrow’s goal. Behavioral economists show people will voluntarily precommit, and that those constraints help when willpower fails.",
+        title: "Most Nigerians still lack safe drinking water",
+        body: "The WHO/UNICEF Joint Monitoring Programme, the official tracker for clean water worldwide, finds that only about 30% of people in Nigeria used a safely managed drinking water service in 2024.",
         udara:
-          "The 7PM hard lock is that precommitment: you decide while calm; the system holds you when impulse is loudest.",
-        linkLabel: "Ariely & Wertenbroch on self-imposed deadlines",
-        href: "https://doi.org/10.1111/1467-9280.00441",
-        secondaryLinkLabel: "Laibson on hyperbolic discounting",
-        secondaryHref: "https://doi.org/10.1162/003355397555253",
+          "Every Udara bottle holds licensed, NAFDAC-approved drinking water.",
+        linkLabel: "WHO/UNICEF JMP, Progress on household drinking water (2025)",
+        href: "https://washdata.org/reports/jmp-2025-wash-households",
+        secondaryLinkLabel: "SDG 6 data for Nigeria",
+        secondaryHref: "https://www.sdg6data.org/en/country-or-area/nigeria",
       },
       {
         label: "03",
-        title: "Presence beats lonely willpower",
-        body: "Body doubling (doing hard tasks with another presence nearby) is widely used in ADHD communities. Early accessibility research is starting to study it for real: safe, promising for some ADHD adults, still early as hard science.",
+        title: "Free gets used. Cheap gets skipped.",
+        body: "J-PAL’s review of randomized trials found that even tiny fees collapse uptake: when a Kenyan deworming program started charging about 30 cents, take-up fell from 75% to 19%. In a separate set of trials, free chlorine at village water points got more than half of households treating their water, and they were still doing it 30 months later.",
         udara:
-          "Udara acts like a money body double on WhatsApp: always there for the night window, without a new app to remember.",
-        linkLabel: "ACM ASSETS body-doubling EEG study",
-        href: "https://dl.acm.org/doi/10.1145/3663547.3759743",
-        secondaryLinkLabel: "Neurodivergent body-doubling survey (PDF)",
-        secondaryHref: "https://leyabreanna.com/papers/body_double_taccess.pdf",
+          "Sponsors pay for the batch, so drinkers pay nothing. No small fee stands between people and clean water.",
+        linkLabel: "J-PAL, The Price is Wrong",
+        href: "https://poverty-action.org/publication/price-wrong",
+        secondaryLinkLabel: "Kremer, Miguel et al., chlorine dispensers in Kenya",
+        secondaryHref: "https://poverty-action.org/chlorine-dispensers-safe-water-kenya",
       },
       {
         label: "04",
-        title: "Savings collapse without systems",
-        body: "Long ADHD outcome work linked to Barkley and colleagues tracks weaker saving, more financial dependence, and the “ADHD tax” of late fees and forgotten bills: executive function gaps, not laziness.",
+        title: "Bottles come back when there is a system to catch them",
+        body: "The OECD reports that when Ecuador put a 2-cent deposit on PET bottles, recycling jumped from 30% to 80% within a year. UNEP notes that countries with bottle-return systems, like Germany and Sweden, collect 80 to 90% of bottles.",
         udara:
-          "WhatsApp is the external scaffold: locks, clarity, and accountability happen where your habits already live.",
-        linkLabel: "Altszuler et al. on financial dependence",
-        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4887412/",
-        secondaryLinkLabel: "ADHD money tips (Tuckman / CHADD context)",
+          "Udara collects empties where the water is handed out, so the bottle has somewhere to go the moment it is finished.",
+        linkLabel: "OECD, Deposit refund schemes",
+        href: "https://www.oecd.org/en/publications/ocean-policies_17318a16-en/deposit-refund-schemes_58baff8c-en.html",
+        secondaryLinkLabel: "UNEP, how bottle deposits help beat plastic pollution",
         secondaryHref:
-          "https://www.healthcentral.com/condition/adhd/money-managing-tips-when-you-live-with-adhd",
+          "https://www.unep.org/news-and-stories/story/price-their-heads-how-bottle-deposits-help-beat-plastic-pollution",
+      },
+      {
+        label: "05",
+        title: "Plastic waste is value thrown away",
+        body: "The Ellen MacArthur Foundation found that only 14% of plastic packaging is collected for recycling worldwide, and 95% of its material value, worth $80 to 120 billion a year, is lost after a single use.",
+        udara:
+          "Udara treats every bottle as a resource, and puts 10% of profits back into water and wifi hubs in communities.",
+        linkLabel: "Ellen MacArthur Foundation, The New Plastics Economy",
+        href: "https://www.ellenmacarthurfoundation.org/the-new-plastics-economy-rethinking-the-future-of-plastics",
+        secondaryLinkLabel: "Background to the key statistics (PDF)",
+        secondaryHref:
+          "https://content.ellenmacarthurfoundation.org/m/8565e8d39101975/original/Rethinking-the-future-of-plastics-Background-to-key-statistics-from-the-report.pdf",
       },
     ],
     disclaimer:
-      "Udara is not medical treatment. Research informs product design. We map mechanisms (impulse control, precommitment, external scaffolding, accountability), not cures.",
+      "These organisations have not endorsed or partnered with Udara. Their published research informs how the Udara model is designed.",
   },
 
   workWithUdara: {
